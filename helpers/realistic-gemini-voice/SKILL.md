@@ -1,33 +1,48 @@
 ---
 name: realistic-gemini-voice
-description: Generate ultra-realistic, human-sounding Bengali and English voiceovers using Gemini 3.8 Flash TTS (tools/gen_voice_gemini.py), paragraph-chunked synthesis, lively conversational style prompts, and -14 LUFS FFmpeg mastering.
+description: Generate ultra-realistic, single-take English narration for 2D Stickman Shorts using tools/gen_voice_gemini.py (Gemini 3.8 Flash TTS, default Puck, --speed 1.03, --fx clean, and -14 LUFS mastering).
 ---
-# Realistic Gemini Voice Synthesis Skill
+# Realistic English Stickman Voice Synthesis Skill (Gemini 3.8 Flash TTS)
 
-Follow these exact rules whenever generating narration or character voices with `tools/gen_voice_gemini.py` so the output sounds like a **warm, expressive human storyteller or teacher** — never flat or robotic.
+Follow these exact rules whenever generating narration with `tools/gen_voice_gemini.py` so every Short has the **exact same warm, heartfelt, cinematic English narrator (`Puck`)** from start to finish.
 
-## 1. Golden Rules for Ultra-Realistic Human Voices
-1. **Always use `gemini-3.8-flash-tts`** (the default in `gen_voice_gemini.py`). Never use `gemini-3.8-flash-lite-tts` for final video audio.
-2. **Synthesize Natural Paragraphs (2–5 sentences per call — NEVER 1-sentence micro-chops):**
-   - Single-sentence chopping causes unnatural pitch/tone resets between lines.
-   - Use punctuation (`—` em-dash, `,` comma, `?` question mark) to create natural human breathing and emphasis.
-3. **Always Pass a Rich, Conversational `--style` Prompt:**
-   - Good human storyteller prompt:
-     `"speaking as a warm, calm, grounded cinematic narrator telling a short parable—natural human cadence, subtle emotional emphasis, never robotic or flat"`
-   - Never leave style vague or flat.
-4. **Keep Loudness Locked at `-14 LUFS`:**
-   - `tools/gen_voice_gemini.py` automatically trims dead silence, applies high-pass clarity, and normalizes to `-14 LUFS` (`TP -1.5 dB`) in `*_master.wav`. Always use the `*_master.wav` file, not `*_raw.wav`.
+## 1. Exact Default Command (Copy-Paste Standard)
 
-## 2. Special Voice Modes (Child & Very Deep Voices)
-Gemini's prebuilt voices are adult voices. To get a **child voice** or a **very deep bass voice**, use the exact trigger keywords in `--style` (or pass `--fx`):
-- **Child Boy Voice:** Include `"child"`, `"kid"`, or `"young boy"` in `--style` (or use `--character tanim` / `--fx kid_boy`) → applies `1.24x` formant/pitch lift + clarity EQ.
-- **Child Girl Voice:** Include `"little girl"`, `"cartoon girl"`, or `"young girl"` in `--style` (or use `--character mitu` / `--fx kid_girl`) → applies `1.28x` formant/pitch lift + clarity EQ.
-- **Very Deep Voice:** Include `"very deep"`, `"deep bass"`, or `"baritone"` in `--style` (or use `--character deep` / `--fx deep`) → applies `0.87x` resonant pitch drop + warm chest-bass EQ (`120 Hz`).
+```bash
+python3 tools/gen_voice_gemini.py \
+  --file <project>/vo_script.txt \
+  --mp3 \
+  --out <project>/vo
+```
 
-## 3. Recommended Voice Picks
-Preview English voices in `voices-en.html` (`media/library/voices/auditions-en/`) or Bengali voices in `voices.html`, then pass `--voice <Name>` or `--character <Preset>`:
-- **Default English Stickman Narrator (User Preferred):** `--voice Puck` (punchy, lively, engaging storytelling)
-- **Alternative Storyteller / Reel Narrator:** `--character storyteller` (`Orus`) or `--voice Aoede`
-- **Deep Documentary / Parable:** `--character deep` (`Charon` + deep bass FX) or `--voice Charon`
-- **Female Mentor / Narrator:** `--character teacher_female` (`Leda`) or `--character lecturer` (`Despina`)
-- **Child Boy / Girl:** `--character tanim` / `--character mitu`
+Out of the box, `tools/gen_voice_gemini.py` now defaults to:
+- **Voice:** `--character narrator` → **`Puck` (`en-US`)**
+- **Model:** `gemini-3.8-flash-tts` (never use `flash-lite` for final audio)
+- **Speed:** `--speed 1.03` (warm, grounded, never rushed)
+- **DSP:** `--fx clean` (prevents `--style` keywords like *"little boy"* from accidentally pitch-shifting the narrator!)
+- **Loudness:** `-14 LUFS` (`TP -1.5 dB`, 48 kHz) in `vo_master.wav` + `vo_master.mp3`
+
+## 2. Golden Rules for Consistent Human Storytelling
+
+1. **Single-Take `vo_script.txt` (Zero Blank Lines — MANDATORY):**
+   - Put the entire `35–46s` script (`110–130` everyday English words) in **one single continuous paragraph** with zero blank lines.
+   - Calling Gemini TTS once guarantees 100% consistent actor identity, vocal tone, and emotional arc from the opening hook to the final word — never splice separate takes!
+2. **Use Story-Matched English `--style` Prompts:**
+   - **Heartfelt / Empathy Parable (Default):**
+     `"speaking as a warm, heartfelt, grounded English storyteller narrating a cinematic short parable—natural human cadence, subtle emotional shifts for dialogue, clear pauses on the twist, never robotic or rushed"`
+   - **Dramatic / War / Courage Parable:**
+     `"speaking as a grounded, gripping cinematic English storyteller narrating an emotional parable—urgent tension during conflict, stern intensity for confrontation, deep quiet warmth on the final words, never robotic or rushed"`
+   - **Contrast / Comparison Short:**
+     `"speaking as a crisp, engaging English narrator contrasting two opposite paths—punchy rhythm, clear contrast stress, calm weight before the twist, never flat"`
+3. **Never Leave `--fx auto` on Narrator Prompts:**
+   - Always keep `--fx clean` (the default) for narrators. Only pass `--fx deep` or `--fx kid_boy` / `--fx kid_girl` when intentionally synthesizing a standalone deep bass or cartoon-kid character line.
+
+## 3. Available English Presets (`--character`)
+
+| Preset | Voice | Best For |
+|---|---|---|
+| `narrator` *(default)* | `Puck` | Warm, heartfelt, engaging English stickman storyteller |
+| `storyteller` | `Orus` | Calm, reflective, authoritative visual narration |
+| `narrator_female` | `Aoede` | Expressive, melodic female storyteller |
+| `deep` | `Charon` + `deep` FX | Deep baritone documentary / stoic parables |
+| `kid_boy` / `kid_girl` | `Puck` / `Leda` + kid FX | Standalone child character lines |

@@ -66,194 +66,75 @@ VOICES_DIR = ROOT / "media" / "library" / "voices"
 VOICES_REGISTRY = VOICES_DIR / "voices.json"
 
 CHARACTER_PRESETS = {
-    "noor": {
-        "display_name": "Noor - Friendly Flying AI (Bangla)",
-        "gender": "female",
-        "language_code": "bn-BD",
-        "prompt": (
-            "A bright, cheerful, warm young Bangladeshi Bengali robotic AI companion "
-            "speaking natural, clear Dhaka Bangla with a crisp, slightly synthetic "
-            "futuristic clarity, enthusiastic and kind, gentle melodic cadence like "
-            "a beloved animated helper robot."
-        ),
-        "default_style": (
-            "speaking at a steady, brisk, consistent storytelling pace without dragging "
-            "or fluctuating in speed, warm, animated, expressive and clear in natural Bengali"
-        ),
-        "default_text": (
-            "হ্যালো বন্ধুরা! আমি নূর! শোনো একটা মজার গল্প—একদিন রাতের আকাশে "
-            "হঠাৎ অদ্ভুত নীল আলো জ্বলে উঠল, আর ঠিক তখনই শুরু হলো আমাদের সবচেয়ে বড় অ্যাডভেঞ্চার!"
-        ),
-        "robot_fx": True,
-    },
-    "vex": {
-        "display_name": "Vex - Rogue Stealth AI (Bangla)",
-        "gender": "male",
-        "language_code": "bn-BD",
-        "prompt": (
-            "A cold, deep, calculating rogue AI villain drone speaking sharp Bangladeshi Bengali "
-            "with a resonant low synthetic baritone, calm sinister menace, zero warmth, and clipped precision."
-        ),
-        "default_style": "cold, calculating, menacing villain AI drone speaking steady crisp Bengali",
-        "default_text": (
-            "সিস্টেম ওভাররাইড সম্পন্ন। তুমি কি সত্যিই ভেবেছিলে আমাকে থামাতে পারবে?"
-        ),
-        "robot_fx": "evil",
-    },
-    "tech": {
-        "display_name": "Tech & Short Explainers (Puck · Bangla)",
+    "narrator": {
+        "display_name": "English Stickman Parable Narrator (Puck · Default)",
         "prebuilt_voice": "Puck",
-        "language_code": "bn-BD",
+        "language_code": "en-US",
         "default_style": (
-            "speaking briskly, upbeat, punchy and fascinating like an engaging "
-            "Bengali tech explainer short"
+            "speaking as a warm, heartfelt, grounded English storyteller narrating a cinematic "
+            "short parable—natural human cadence, subtle emotional shifts for dialogue, clear "
+            "pauses on the twist, never robotic or rushed"
         ),
         "default_text": (
-            "জানো কি, তোমার ফোনের ভেতর প্রতি সেকেন্ডে কোটি কোটি গণনা কীভাবে হয়? চলো ৩০ সেকেন্ডে বুঝে নিই!"
+            "Four healthy puppies sat together for fifty dollars—yet the little boy walked "
+            "straight past them, to the one sitting alone in the dark corner."
         ),
         "robot_fx": False,
     },
     "storyteller": {
-        "display_name": "Scenario Storyteller (Orus · Bangla)",
+        "display_name": "Calm Cinematic Storyteller (Orus · English)",
         "prebuilt_voice": "Orus",
-        "language_code": "bn-BD",
+        "language_code": "en-US",
         "default_style": (
-            "speaking at a steady, brisk, immersive Bengali storytelling pace "
-            "with clear scenario narration and warm authority"
+            "speaking as a calm, grounded, reflective English storyteller—steady human cadence, "
+            "warm authority, subtle emotional weight, never flat"
         ),
         "default_text": (
-            "ধরো, একদিন সকালে ঘুম থেকে উঠে দেখলে পুরো শহরের ইন্টারনেট বন্ধ হয়ে গেছে—তখন কী হবে?"
+            "Everyone saw the podium. Almost no one saw the seven dark rooms underneath it."
         ),
         "robot_fx": False,
     },
-    "discovery": {
-        "display_name": "Mind-Blowing / Really Interesting Info (Schedar · Bangla)",
-        "prebuilt_voice": "Schedar",
-        "language_code": "bn-BD",
+    "narrator_female": {
+        "display_name": "Expressive Female Storyteller (Aoede · English)",
+        "prebuilt_voice": "Aoede",
+        "language_code": "en-US",
         "default_style": (
-            "speaking at a brisk, captivated, fascinating Bengali explainer pace "
-            "like revealing an astonishing new discovery"
+            "speaking as a warm, expressive, captivating English female storyteller—"
+            "natural human breathing, clear emotional arc, never robotic"
         ),
         "default_text": (
-            "তুমি কি জানো, আমাদের মস্তিষ্ক প্রতি সেকেন্ডে কত বিস্ময়কর তথ্য প্রক্রিয়া করে? এটা শুনলে অবাক হয়ে যাবে!"
-        ),
-        "robot_fx": False,
-    },
-    "aranya": {
-        "display_name": "Aranya - Adult Bengali Character (Alnilam · Bangla)",
-        "prebuilt_voice": "Alnilam",
-        "language_code": "bn-BD",
-        "default_style": (
-            "speaking at a steady, brisk, confident Bengali conversational pace "
-            "with warm clarity"
-        ),
-        "default_text": (
-            "তোমরা কি কখনো ভেবে দেখেছো, আমাদের চারপাশের ছোট্ট ছোট্ট জিনিসগুলো আসলে কীভাবে কাজ করে?"
-        ),
-        "robot_fx": False,
-    },
-    "nusrat": {
-        "display_name": "Nusrat Ma'am - Responsible Teacher (Bangla)",
-        "gender": "female",
-        "language_code": "bn-BD",
-        "prompt": (
-            "A mature, dignified, responsible Bangladeshi female school teacher in her mid-30s "
-            "speaking clear, composed, authoritative yet caring standard Dhaka Bangla, "
-            "calm and poised like a respected classroom mentor."
-        ),
-        "default_style": (
-            "composed, responsible, caring and articulate Bangladeshi school teacher "
-            "explaining clearly at a steady pace"
-        ),
-        "default_text": (
-            "মনোযোগ দিয়ে শোনো সবাই। আজকের অধ্যায়টা খুব গুরুত্বপূর্ণ—আমি ধাপে ধাপে একদম সহজ করে বুঝিয়ে দিচ্ছি।"
-        ),
-        "robot_fx": False,
-    },
-    "rafi": {
-        "display_name": "Rafi - School Boy (Kore · Bangla)",
-        "prebuilt_voice": "Kore",
-        "language_code": "bn-BD",
-        "default_style": (
-            "curious, clear, energetic teenage Bengali school boy speaking naturally"
-        ),
-        "default_text": (
-            "ওয়াও! এটা তো দারুণ ব্যাপার, আগে কখনো এভাবে ভাবিনি তো!"
-        ),
-        "robot_fx": False,
-    },
-    "tanim": {
-        "display_name": "Tanim - Class 5 Boy (Puck + Cartoon Kid FX · Bangla)",
-        "prebuilt_voice": "Puck",
-        "language_code": "bn-BD",
-        "default_style": "lively, playful, innocent, excited animated cartoon boy speaking brisk natural Bengali",
-        "default_text": (
-            "এই নূর! তুমি কি সত্যি সত্যি আকাশে উড়তে পারো? আমাকেও একবার দেখাও না!"
-        ),
-        "robot_fx": "kid_boy",
-    },
-    "mitu": {
-        "display_name": "Mitu - Class 5 Girl (Leda + Cartoon Kid FX · Bangla)",
-        "prebuilt_voice": "Leda",
-        "language_code": "bn-BD",
-        "default_style": "sweet, cheerful, bright, playful animated cartoon girl speaking brisk natural Bengali",
-        "default_text": (
-            "ওয়াও! কী দারুণ মজা হবে! চলো সবাই মিলে আজ নতুন গল্পটা শুরু করি!"
-        ),
-        "robot_fx": "kid_girl",
-    },
-    "teacher_male": {
-        "display_name": "Male College Teacher (bn-in-podcaster-1 · Bangla)",
-        "prebuilt_voice": "bn-in-podcaster-1",
-        "language_code": "bn-BD",
-        "default_style": (
-            "speaking as a warm, confident, conversational Bangladeshi male college teacher "
-            "explaining a concept live at the board—natural Dhaka cadence, lively pitch variation, "
-            "friendly emphasis, never robotic or flat"
-        ),
-        "default_text": (
-            "কেমন আছো তোমরা? আজকে আমরা এমন একটা সহজ নিয়ম শিখব, যেটা জানলে বড় বড় হিসাবও নিমিষে হয়ে যাবে!"
-        ),
-        "robot_fx": False,
-    },
-    "teacher_female": {
-        "display_name": "Female Teacher Mentor (Leda · Bangla)",
-        "prebuilt_voice": "Leda",
-        "language_code": "bn-BD",
-        "default_style": (
-            "speaking as a warm, engaging, conversational Bangladeshi female college teacher "
-            "explaining a concept live at the board—natural Dhaka cadence, lively pitch variation, "
-            "friendly emphasis, never robotic or flat"
-        ),
-        "default_text": (
-            "চলো, ব্যাপারটা একদম শুরু থেকে বুঝি—দেখবে কত সহজ আর মজার!"
-        ),
-        "robot_fx": False,
-    },
-    "lecturer": {
-        "display_name": "Articulate Female Lecturer (Despina · Bangla)",
-        "prebuilt_voice": "Despina",
-        "language_code": "bn-BD",
-        "default_style": (
-            "smooth, polished, articulate Bangladeshi female storyteller and lecturer—natural "
-            "Dhaka cadence, warm emphasis, clear explanation"
-        ),
-        "default_text": (
-            "একটু খেয়াল করলেই দেখবে, প্রতিটি জটিল বিষয়ের পেছনেই একটা দারুণ সহজ গল্প লুকিয়ে থাকে।"
+            "You weren't too weak to climb. You were just carrying weight that was never yours."
         ),
         "robot_fx": False,
     },
     "deep": {
-        "display_name": "Deep Documentary Narrator (Charon + Deep Bass FX · Bangla)",
+        "display_name": "Deep Documentary Parable Narrator (Charon + Deep Bass FX · English)",
         "prebuilt_voice": "Charon",
-        "language_code": "bn-BD",
+        "language_code": "en-US",
         "default_style": (
-            "very deep, resonant, calm baritone documentary narrator speaking slow, commanding Bengali"
+            "very deep, resonant, calm baritone documentary narrator speaking slow, "
+            "commanding cinematic English with deliberate pauses"
         ),
         "default_text": (
-            "রাতের নিস্তব্ধ আকাশের নিচে, এমন এক রহস্য লুকিয়ে আছে যা মানুষের সব হিসাব বদলে দিয়েছে।"
+            "Most people don't quit because the mountain is too steep. They quit three feet before the summit."
         ),
         "robot_fx": "deep",
+    },
+    "kid_boy": {
+        "display_name": "Young Boy Character (Puck + Kid FX · English)",
+        "prebuilt_voice": "Puck",
+        "language_code": "en-US",
+        "default_style": "lively, curious, innocent young boy speaking natural English",
+        "default_text": "Daddy, can I buy an hour of your time?",
+        "robot_fx": "kid_boy",
+    },
+    "kid_girl": {
+        "display_name": "Young Girl Character (Leda + Kid FX · English)",
+        "prebuilt_voice": "Leda",
+        "language_code": "en-US",
+        "default_style": "bright, curious, expressive young girl speaking natural English",
+        "default_text": "Look! Once he dropped the heavy box, he climbed right over the wall!",
+        "robot_fx": "kid_girl",
     },
 }
 
@@ -572,21 +453,21 @@ def stitch_wavs(parts: list[Path], out_wav: Path, gap_s: float = 0.55) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate realistic human & character voices with Gemini 3.8 Flash TTS")
+    parser = argparse.ArgumentParser(description="Generate English 2D stickman narration with Gemini 3.8 Flash TTS")
     parser.add_argument("--doctor", action="store_true", help="Verify Python, FFmpeg, and .env API keys without calling the API")
-    parser.add_argument("--character", default="storyteller", choices=list(CHARACTER_PRESETS.keys()))
-    parser.add_argument("--voice", help="Directly use any of the 32 AI Studio voices (e.g. Orus, Leda, Despina, bn-in-podcaster-1)")
+    parser.add_argument("--character", default="narrator", choices=list(CHARACTER_PRESETS.keys()))
+    parser.add_argument("--voice", help="Directly use any AI Studio prebuilt voice (default: Puck)")
     parser.add_argument("--model", default="gemini-3.8-flash-tts", choices=["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"])
-    parser.add_argument("--text", help="Paragraph or line to speak")
-    parser.add_argument("--file", help="Path to a multi-paragraph script .txt file (paragraphs separated by blank lines)")
-    parser.add_argument("--gap", type=float, default=0.55, help="Silence gap in seconds between paragraphs when using --file (default 0.55)")
-    parser.add_argument("--style", help="Expressive style annotation (use 'child'/'kid' or 'very deep'/'baritone' for auto DSP!)")
-    parser.add_argument("--fx", default="auto", choices=["auto", "clean", "kid_boy", "kid_girl", "deep", "robot", "evil"],
-                        help="Post-processing FX mode (default: auto from preset or --style keywords)")
+    parser.add_argument("--text", help="Single-take English script line or paragraph to speak")
+    parser.add_argument("--file", help="Path to single-take English vo_script.txt (zero blank lines for consistent voice)")
+    parser.add_argument("--gap", type=float, default=0.55, help="Silence gap in seconds between paragraphs if multiple exist (default 0.55)")
+    parser.add_argument("--style", help="Expressive English storytelling style prompt")
+    parser.add_argument("--fx", default="clean", choices=["clean", "auto", "kid_boy", "kid_girl", "deep", "robot", "evil"],
+                        help="Post-processing FX mode (default: clean — avoids accidental pitch shifts from story keywords)")
     parser.add_argument("--mp3", action="store_true", help="Also export a 192 kbps stereo MP3 alongside *_master.wav")
     parser.add_argument("--recreate", action="store_true", help="Force creating a new custom voice ID")
     parser.add_argument("--no-chime", action="store_true", help="Skip intro robotic chime on mastered output")
-    parser.add_argument("--speed", type=float, default=1.06, help="Pitch-preserving tempo multiplier (default 1.06)")
+    parser.add_argument("--speed", type=float, default=1.03, help="Pitch-preserving tempo multiplier (default 1.03)")
     parser.add_argument("--preserve-pauses", action="store_true", help="Preserve natural mid-story pauses (disable mid-audio silenceremove)")
     parser.add_argument("--out", help="Output base path (without extension)")
     args = parser.parse_args()
@@ -663,7 +544,7 @@ def main() -> None:
     elif not preset.get("prebuilt_voice"):
         print(f"Reusing saved voice ID for '{args.character}': {voice_id}")
 
-    base = Path(args.out) if args.out else (VOICES_DIR / f"{(args.voice or args.character)}_bn")
+    base = Path(args.out) if args.out else (VOICES_DIR / f"{(args.voice or args.character)}_en")
     base.parent.mkdir(parents=True, exist_ok=True)
     master_wav = base.with_name(base.name + "_master.wav")
 

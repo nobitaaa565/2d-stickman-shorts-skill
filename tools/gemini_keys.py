@@ -32,7 +32,7 @@ T = TypeVar("T")
 def load_gemini_keys() -> list[tuple[str, str]]:
     """Return ordered, deduplicated list of (key_name, api_key) tuples."""
     merged: dict[str, str] = {}
-    for env_path in (ROOT.parent / ".env", ROOT / ".env", Path.cwd() / ".env"):
+    for env_path in (ROOT.parent.parent / ".env", ROOT.parent / ".env", ROOT / ".env", Path.cwd() / ".env"):
         if env_path.exists():
             for k, v in dotenv_values(env_path).items():
                 if v:
