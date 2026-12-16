@@ -38,7 +38,10 @@ Before writing HTML/SVG/JS, map the story into **4–6 distinct visual beats/set
   - **Top Title / Chapter Stamp:** `x = 540, y = 318–330` (boxless outlined sans-serif, never yellow).
   - **Hero Visual Stage:** `x = 60..880, y = 360..1340`.
   - **Live Word-by-Word Subtitles:** `x = 540, y = 1418–1488`, max line width `<= 700px` (`x = 190..890`) so lines stay strictly above the bottom `@handle/Subscribe` bar (`y = 1580`) and strictly left of the right `Share/Bookmark` column (`x = 900`).
-- **Zero-Collision Rule:** Never let world-space callouts or subtitle lines cross into the right action column (`x >= 900`) or bottom channel bar (`y >= 1580`).
+- **Zero-Collision & Zero-UI-Slop Rules:**
+  - Never let world-space callouts, top titles, or subtitle lines cross into the right action column (`x >= 900`), left screen border (`x < 180`), bottom channel bar (`y >= 1580`), or collide with character heads/floating counters.
+  - Never use SaaS dashboard cards, multi-column tables, loading progress bars, or blank speech clouds—use rich illustrated 2.5D props and a dedicated **Symbolic Dark-Void Metaphor Cutaway** (`4–6s`) to dramatize the emotional logic.
+  - Keep camera zoom alive (`0.60x–1.82x`) in every scene—never park a scene at a flat `1.0x–1.15x`.
 
 ## 4. Mandatory Visual QC Pass
 

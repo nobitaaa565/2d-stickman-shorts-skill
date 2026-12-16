@@ -9,9 +9,9 @@ Built for **Antigravity** and compatible AI coding agents — works out of the b
 ## ✨ What's Inside
 
 - 🎭 **2D/2.5D Stickman Playbook (`kinetic-parable-shorts/`):**
-  - `SKILL.md` — thick-outlined 2.5D multi-segment capsule puppets, biomechanical physics, dynamic beat-driven camera zoom (`0.55x–1.80x`), and universal 9:16 safe zones
-  - `docs/visual-and-storyboard-workflow.md` — multi-scene storyboarding (4–6 scenes per Short), exact quantity/number visual sync, and visual QC rules
-  - `docs/subtitle-rules-en.md` — clean sans-serif `50px` warm-white (`#FAF7F2`) English word-by-word slide-up subtitles + borderless yellow highlight pill (`#FFE047 → #FFD026`) on major keywords
+  - `SKILL.md` — thick-outlined 2.5D multi-segment capsule puppets, biomechanical physics, **Symbolic Dark-Void Metaphor Cutaway ("Logic Screen")**, **Theme 3 Editorial Rule Top Titles**, anti-blank talking clouds + speaker zoom, dynamic beat-driven camera zoom (`0.60x–1.84x`), and universal 9:16 safe zones
+  - `docs/visual-and-storyboard-workflow.md` — multi-scene storyboarding (4–6 scenes per Short), exact quantity/number visual sync, zero-UI-slop & visual QC rules
+  - `docs/subtitle-rules-en.md` — calibrated `Helvetica Neue` Bold **fixed-slot pre-centered** word-by-word slide-up subtitles (zero horizontal re-centering/gaps) + borderless yellow highlight pill (`#FFE047 → #FFD026`) + Theme 3 Editorial Top Header (`Avenir Next Condensed` + kicker + animated accent rule)
   - `references/camera-zoom-and-physics.md` — reusable puppet rig, zoom evaluator, impact shake & dust helpers
   - `templates/mix_audio.py` & `templates/render.command` — portable `-14 LUFS` audio mixer & double-clickable MP4 exporter
 - 🧠 **Supporting Helper Skills (`helpers/`):**

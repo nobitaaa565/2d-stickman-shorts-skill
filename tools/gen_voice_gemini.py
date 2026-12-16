@@ -368,14 +368,17 @@ def master_evil_robot_audio(raw_wav: Path, out_wav: Path, add_chime: bool = True
         pulse_wav.unlink()
 
 
-def master_clean_voice_audio(raw_wav: Path, out_wav: Path, speed: float = 1.12) -> None:
-    """Clean human voice mastering: trims sluggish mid-sentence gaps, brisk tempo, -14 LUFS."""
+def master_clean_voice_audio(raw_wav: Path, out_wav: Path, speed: float = 1.12, preserve_pauses: bool = False) -> None:
+    """Clean human voice mastering: -14 LUFS, with optional mid-story pause preservation."""
     tempo_filter = f"atempo={speed:.2f}," if abs(speed - 1.0) > 0.01 else ""
-    af = (
-        "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-40dB:"
-        "stop_periods=-1:stop_duration=0.22:stop_threshold=-38dB,"
-        f"{tempo_filter}highpass=f=85,loudnorm=I=-14:TP=-1.5:LRA=11"
-    )
+    if preserve_pauses:
+        silence_filter = "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-40dB,"
+    else:
+        silence_filter = (
+            "silenceremove=start_periods=1:start_silence=0.05:start_threshold=-40dB:"
+            "stop_periods=-1:stop_duration=0.22:stop_threshold=-38dB,"
+        )
+    af = f"{silence_filter}{tempo_filter}highpass=f=85,loudnorm=I=-14:TP=-1.5:LRA=11"
     subprocess.run(
         [
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
@@ -522,7 +525,7 @@ def run_doctor() -> int:
     return 0 if all_ok else 1
 
 
-def apply_fx_chain(raw_wav: Path, out_wav: Path, robot_mode, speed: float, no_chime: bool) -> None:
+def apply_fx_chain(raw_wav: Path, out_wav: Path, robot_mode, speed: float, no_chime: bool, preserve_pauses: bool = False) -> None:
     if robot_mode == "evil":
         master_evil_robot_audio(raw_wav, out_wav, add_chime=not no_chime, speed=speed)
     elif robot_mode == "kid_boy":
@@ -534,7 +537,7 @@ def apply_fx_chain(raw_wav: Path, out_wav: Path, robot_mode, speed: float, no_ch
     elif robot_mode in ("robot", True):
         master_robot_audio(raw_wav, out_wav, add_chime=not no_chime, speed=speed)
     else:
-        master_clean_voice_audio(raw_wav, out_wav, speed=speed)
+        master_clean_voice_audio(raw_wav, out_wav, speed=speed, preserve_pauses=preserve_pauses)
 
 
 def stitch_wavs(parts: list[Path], out_wav: Path, gap_s: float = 0.55) -> None:
@@ -584,6 +587,7 @@ def main() -> None:
     parser.add_argument("--recreate", action="store_true", help="Force creating a new custom voice ID")
     parser.add_argument("--no-chime", action="store_true", help="Skip intro robotic chime on mastered output")
     parser.add_argument("--speed", type=float, default=1.06, help="Pitch-preserving tempo multiplier (default 1.06)")
+    parser.add_argument("--preserve-pauses", action="store_true", help="Preserve natural mid-story pauses (disable mid-audio silenceremove)")
     parser.add_argument("--out", help="Output base path (without extension)")
     args = parser.parse_args()
 
@@ -715,7 +719,7 @@ def main() -> None:
         raw_wav = base.with_name(base.name + f"{suffix}_raw.wav")
         part_master = base.with_name(base.name + f"{suffix}_master.wav")
         raw_wav.write_bytes(base64.b64decode(audio_b64))
-        apply_fx_chain(raw_wav, part_master, robot_mode, args.speed, args.no_chime or idx > 1)
+        apply_fx_chain(raw_wav, part_master, robot_mode, args.speed, args.no_chime or idx > 1, preserve_pauses=args.preserve_pauses)
         part_masters.append(part_master)
 
     if len(part_masters) > 1:

@@ -8,7 +8,9 @@ description: Apply the finalized Live Word-by-Word Yellow-Box Subtitle style (En
 Adapted from the Reel Production Studio live subtitle system into clean **English sans-serif** for 2D/2.5D stickman parables and motivational Shorts.
 
 - **Color Separation Rule:** Bright yellow (`#FFE047 → #FFD026`) belongs **exclusively** to the bottom live subtitle keyword highlight. **Never** put a yellow pill or box in the top title or chapter stamp.
-- **Font Family (English Sans-Serif):** `'Inter', 'Plus Jakarta Sans', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif`
+- **Font Family (Verified Installed on macOS & `rsvg-convert`/Pango):**
+  - **Subtitles:** `'Helvetica Neue', Helvetica, Arial, sans-serif` (`48px`, `font-weight: 700` normal / `800` keyword pill) with calibrated per-character width metrics (`ilIj!.,':;` = `0.30`, `tfr` = `0.40`, lowercase = `0.575`, uppercase = `0.68`, `mwMW—` = `0.86`, `SPACE = 16px`) so word spacing is crisp and natural with zero abnormal gaps.
+  - **Top Section Title (Theme 3 — Editorial Rule · Boxless):** Never use a plain static all-caps line! Pair a tracked eyebrow kicker (`23px`, `#5EEAD4` teal or `#FDE68A` amber, `y = 276`), a bold title-case display headline (`'Avenir Next Condensed', 'Helvetica Neue'`, `60px`, `font-weight: 800`, `#FFFFFF`, `y = 336`), and an animated centered accent underline rule (`width: 136px`, `height: 6px`, `rx: 3`, `#2DD4BF` / `#F59E0B`, `y = 362`, expanding `scaleX(0 → 1)` on each scene entry).
 
 ---
 
@@ -22,13 +24,14 @@ Adapted from the Reel Production Studio live subtitle system into clean **Englis
 - **Highlighted Major Keyword (ONLY 1 major word or tight 2-word phrase per caption chunk — never box every word):**
   - Rounded pill background: `linear-gradient(180deg, #FFE047 0%, #FFD026 100%)`, `rx = 16`, horizontal padding `20–24px`, height `68–70px`, **no dark border stroke**, soft drop shadow `0 6px 18px rgba(0, 0, 0, 0.38)`
   - Text color: `#111111`, `font-weight: 800`, **no text stroke**, subtle emphasis pop `scale(0.88 → 1.03)`
-- **Live Word-by-Word Slide-Up Animation (Required — never show unspoken words ahead of the voice):**
-  - Each word enters individually from below as it is spoken:
-    - Normal word: `translateY(+26px) scale(0.94)` → `translateY(0) scale(1.00)`, `opacity: 0 → 1`
-    - Highlighted major word: `translateY(+26px) scale(0.88)` → `translateY(0) scale(1.03)`, `opacity: 0 → 1`
-    - Duration: `~0.24s` using `easeOutCubic` (`1 - (1 - u)^3`)
-  - Smooth chunk exit fade: fade opacity out over the final `0.22s` of each caption chunk.
-  - Keep max 2 balanced centered lines per caption chunk (`4–8 words` total) and center visible spoken words cleanly around `x = 540`.
+- **Live Word-by-Word Slide-Up Animation (Fixed-Slot Pre-Centered Rows — Exact `reels/` Style):**
+  - **CRITICAL — Pre-Center Full Row Width From Frame 1 (NEVER Re-Center On Visible Words):** Compute each line's `fullLineW` from **all words in that line** and center `startX = 540 - fullLineW / 2` up front so every word owns a **fixed, permanent X-coordinate** from the start of the chunk. Never recompute `lineW` from only the currently visible words (which causes earlier words to jump/shift left every time a new word appears!).
+  - Each word enters individually from below **in its fixed slot** as it is spoken:
+    - Normal word: `translateY(+24px) scale(0.94)` → `translateY(0) scale(1.00)`, `opacity: 0 → 1`
+    - Highlighted major word: `translateY(+24px) scale(0.90)` → `translateY(0) scale(1.04)`, `opacity: 0 → 1`
+    - Duration: `~0.20s` using `easeOutCubic` (`1 - (1 - u)^3`)
+  - Smooth chunk exit fade: fade opacity out over the final `0.14s` of each caption chunk.
+  - Keep max 2 balanced centered lines per caption chunk (`4–8 words` total) so words never jump lines or shift horizontally mid-reveal.
 
 ---
 

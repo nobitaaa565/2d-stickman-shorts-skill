@@ -32,14 +32,14 @@ Upgraded from the general *Scripts for Reels and Short Videos* framework and eng
 
 Before writing `vo_script.txt` and `reel.js`, lock the script in this 4-part blueprint:
 
-1. **Timestamped Visual + VO Script (`28–38s`, 5 paragraphs max for Gemini TTS):**
-   - `[00:00–00:03] HOOK` — Exact VO line + opening visual paradox + camera zoom beat (`e.g. 0.78x -> 1.24x`)
-   - `[00:03–00:12] ESCALATION / CONTRAST` — Exact VO + physical metaphor / split-screen divergence + tight close-up (`1.6x–1.75x`)
-   - `[00:12–00:20] CRISIS / FAILURE` — Exact VO + heaviest obstacle/impact + zoom punch & shake
-   - `[00:20–00:27] PIVOT / INVERSION` — Exact VO + the single decision/action that flips the outcome
-   - `[00:27–00:34] PAYOFF PUNCHLINE` — 2-line closing reframe + grand pull-out reveal (`0.55x–0.65x`)
+1. **Timestamped Visual + VO Script (`32–44s`, 4–5 natural paragraphs for Gemini TTS — NEVER 1 giant paragraph):**
+   - `[00:00–00:04] HOOK` — Exact VO line (zero fairy-tale throat-clearing!) + opening visual paradox + camera zoom beat (`e.g. 0.78x -> 1.24x`)
+   - `[00:04–00:14] ESCALATION / CONTRAST` — Exact VO + physical metaphor / location 1–2 action + tight close-up (`1.55x–1.75x`)
+   - `[00:14–00:24] CRISIS / TURN` — Exact VO + decisive physical gesture/obstacle + zoom punch or emotional push-in
+   - `[00:24–00:32] TWIST REVEAL` — Exact VO + macro visual reveal (`1.65x–1.82x`) that flips the viewer's understanding
+   - `[00:32–00:42] SYMBOLIC METAPHOR CUTAWAY + PAYOFF` — Cut cleanly (`0.25s` vignette dip) to a stark **Dark-Void Symbolic Logic Screen** visualizing the core psychological truth (glowing silhouettes, resonance rings, shattering label, scale/hourglass — zero UI cards!) before returning for the grand pull-out reveal (`0.62x–0.70x`) & 2-line closing reframe!
 2. **Voice & Pacing Notes (for `realistic-gemini-voice`):**
-   - Exact `--style` prompt, pause beats (`0.6s` gap), where to slow down for gravity, and where to lift energy on the breakthrough.
+   - Exact `--style` prompt, pause beats (`0.55–0.65s` gap), where to slow down for gravity, and where to lift energy on the twist/reframe.
 3. **2 Alternative 3-Second Hooks:**
    - Two sharper/punchier alternative opening lines so the strongest hook can be chosen before TTS generation.
 4. **Ready-to-Post Caption & Hashtags:**

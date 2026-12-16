@@ -31,12 +31,12 @@ T = TypeVar("T")
 
 def load_gemini_keys() -> list[tuple[str, str]]:
     """Return ordered, deduplicated list of (key_name, api_key) tuples."""
-    env_path = ROOT / ".env"
     merged: dict[str, str] = {}
-    if env_path.exists():
-        for k, v in dotenv_values(env_path).items():
-            if v:
-                merged[k] = v.strip().strip('"').strip("'")
+    for env_path in (ROOT.parent / ".env", ROOT / ".env", Path.cwd() / ".env"):
+        if env_path.exists():
+            for k, v in dotenv_values(env_path).items():
+                if v:
+                    merged[k] = v.strip().strip('"').strip("'")
     for k, v in os.environ.items():
         if v and (k == "GEMINI_API_KEY" or re.fullmatch(r"GEMINI_API_KEY_\d+", k)):
             merged[k] = v.strip().strip('"').strip("'")
