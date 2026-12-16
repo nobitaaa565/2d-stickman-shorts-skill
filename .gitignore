@@ -1,0 +1,18 @@
+# Secrets & API keys (NEVER commit!)
+.env
+.env.local
+*.key
+
+# Temporary renders, raw audio & sample QC frames
+preview_sample_*.png
+*.mp4
+*_raw.wav
+*_master.wav
+.trim_*.wav
+
+# OS & Python cache
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+upload_to_github.command
