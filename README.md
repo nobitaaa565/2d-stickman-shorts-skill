@@ -1,60 +1,132 @@
-# 2D Stickman Video Skills (Self-Contained Portable Kit)
+# 🎬 2D Stickman Shorts Studio (Self-Contained Skill Kit)
 
-Dedicated, **100% self-contained, zero-pip-dependency** skill and production kit strictly for **2D/2.5D 9:16 SVG stickman parable Shorts** — bundling **Visuals & Storyboarding, 34 Studio SFX & Piano Clips, Gemini 3.8 Flash TTS Voiceover, 10ms Acoustic English Subtitles, and Offline 1080×1920 MP4 Rendering**.
+A complete, **100% self-contained, zero-pip-dependency** AI agent skill & production kit for creating **2D/2.5D 9:16 stickman parable Shorts** in HTML/SVG — bundling **Visuals & Storyboarding**, **34 Studio SFX & Piano Clips**, **Gemini 3.8 Flash TTS Voiceover (`-14 LUFS`)**, **10ms Acoustic English Subtitles**, and **Offline `1080×1920` MP4 Rendering**.
 
-Kept completely separate from 3D Three.js Shorts and ChintaBox Bengali educational math/ICT mascot reels.
+Built for **Antigravity** and compatible AI coding agents — works out of the box from **Script → Interactive HTML Preview → Visual QC → Double-Click MP4 Export**.
 
-## Folder Structure
+---
 
-```text
-stickman-skills/
-├── README.md
-├── .gitignore                                     # Keeps .env, raw WAVs, temp PNGs & MP4s out of Git
-├── .env.example                                   # Copy to .env and add your GEMINI_API_KEY
-├── kinetic-parable-shorts/                        # Primary 2D/2.5D stickman visual & directing playbook
-│   ├── SKILL.md                                   # Puppet design, storytelling, zoom choreography, safe zones
-│   ├── docs/
-│   │   ├── visual-and-storyboard-workflow.md      # Multi-scene storyboarding, exact quantity/number sync & QC
-│   │   └── subtitle-rules-en.md                   # English sans-serif word-by-word slide-up + yellow keyword box
-│   ├── references/
-│   │   └── camera-zoom-and-physics.md             # Reusable puppet rig, zoom evaluator, impact shake & dust helpers
-│   └── templates/
-│       ├── mix_audio.py                           # Portable -14 LUFS VO + piano + SFX mixer template
-│       └── render.command                         # Double-clickable executable MP4 renderer
-├── helpers/                                       # Supporting helper skills for 2D stickman production
-│   ├── motivational-shorts-scriptwriter/SKILL.md  # Single-Man & Comparison storytelling, 3s hooks & pacing
-│   ├── realistic-gemini-voice/SKILL.md            # Gemini 3.8 Flash TTS narration (default English voice: Puck)
-│   ├── video-editing-choreography/SKILL.md        # 7 studio editing pillars + universal 9:16 safe-zone discipline
-│   └── watch/SKILL.md                             # Reference video analysis via yt-dlp + ffmpeg + Gemini
-├── tools/                                         # Zero-pip-dependency Python 3 production tools
-│   ├── gen_voice_gemini.py                        # Gemini 3.8 Flash TTS voiceover generator + -14 LUFS mastering
-│   ├── gemini_keys.py                             # Automatic multi-key quota rotation loader (.env stdlib fallback)
-│   ├── sync_captions.py                           # 10ms acoustic speech-island detector & English word-timing aligner
-│   └── render_svg_local.py                        # Standalone 9:16 SVG -> MP4 & --samples QC renderer
-└── sfx/
-    ├── catalog.json                               # Mood & usage catalog for all 34 bundled audio clips
-    └── clips/                                     # 34 studio SFX & emotional piano MP3 clips
+## ✨ What's Inside
+
+- 🎭 **2D/2.5D Stickman Playbook (`kinetic-parable-shorts/`):**
+  - `SKILL.md` — thick-outlined 2.5D multi-segment capsule puppets, biomechanical physics, dynamic beat-driven camera zoom (`0.55x–1.80x`), and universal 9:16 safe zones
+  - `docs/visual-and-storyboard-workflow.md` — multi-scene storyboarding (4–6 scenes per Short), exact quantity/number visual sync, and visual QC rules
+  - `docs/subtitle-rules-en.md` — clean sans-serif `50px` warm-white (`#FAF7F2`) English word-by-word slide-up subtitles + borderless yellow highlight pill (`#FFE047 → #FFD026`) on major keywords
+  - `references/camera-zoom-and-physics.md` — reusable puppet rig, zoom evaluator, impact shake & dust helpers
+  - `templates/mix_audio.py` & `templates/render.command` — portable `-14 LUFS` audio mixer & double-clickable MP4 exporter
+- 🧠 **Supporting Helper Skills (`helpers/`):**
+  - `motivational-shorts-scriptwriter` — Single-Man Parables & Two-Man Comparison Shorts, 3-second hooks, pacing, and emotional reframe endings
+  - `realistic-gemini-voice` — Gemini 3.8 Flash TTS narration (default English voice: `Puck`, `-14 LUFS`)
+  - `video-editing-choreography` — 7 studio editing pillars + YouTube/Instagram/Facebook 9:16 safe-zone discipline
+  - `watch` — reference video analysis via `yt-dlp` + `ffmpeg` + Gemini
+- 🎙️ **Zero-Pip Production Tools (`tools/`):**
+  - `gen_voice_gemini.py` + `gemini_keys.py` — Gemini 3.8 Flash TTS generator with automatic multi-key quota rotation & `-14 LUFS` mastering
+  - `sync_captions.py` — 10ms acoustic speech-island detector & English word-timing aligner
+  - `render_svg_local.py` — standalone `1080×1920 @ 30fps` SVG → MP4 & `--samples` visual QC renderer (Node + `rsvg-convert` + `ffmpeg`)
+- 🔊 **34 Bundled Studio SFX & Piano Clips (`sfx/`):**
+  - `sfx/clips/*.mp3` + `sfx/catalog.json` — knocks, impacts, whooshes, chimes, wind, typing, and emotional piano chords ready for instant mixing
+
+---
+
+## 📦 1. Prerequisites
+
+- **Python 3.9+** *(zero `pip install` required — 100% Python stdlib!)*
+- **Node.js**, **librsvg (`rsvg-convert`)**, and **FFmpeg** on your `PATH`:
+
+| OS | Install Command |
+| :--- | :--- |
+| 🍎 **macOS** | `brew install node librsvg ffmpeg` |
+| 🐧 **Linux (Ubuntu / Debian)** | `sudo apt update && sudo apt install -y nodejs librsvg2-bin ffmpeg` |
+| 🪟 **Windows** | `winget install OpenJS.NodeJS.LTS Gyan.FFmpeg` *(plus `rsvg-convert` via MSYS2/Chocolatey, then restart terminal)* |
+
+- **Google AI Studio API Key(s)** from [Google AI Studio](https://aistudio.google.com/)
+
+> [!TIP]
+> **Use multiple API keys from different Google accounts!**  
+> `gemini-3.8-flash-tts` has a free-tier rate limit (~3 requests/min per key). Adding `GEMINI_API_KEY` + `GEMINI_API_KEY_1..3` from different Google accounts in `.env` lets `tools/gemini_keys.py` rotate automatically so long scripts never stop midway.
+
+---
+
+## ⚡ 2. Quick Setup (Plug-and-Play)
+
+### Option A — 🤖 Setup Using an AI Coding Agent *(Recommended)*
+
+1. Clone this repository into your workspace:
+
+   ```bash
+   git clone https://github.com/nobitaaa565/2d-stickman-shorts-skill.git
+   ```
+
+2. **Paste this prompt into your AI agent** *(Antigravity, Cursor, Claude Code, Codex, etc.)*:
+
+   > *"Set up the `2d-stickman-shorts-skill` kit in this project: verify `node`, `rsvg-convert`, `ffmpeg`, and `ffprobe` are installed (install any missing binaries for my OS), copy `.env.example` to `.env` if needed, and run `python3 tools/gen_voice_gemini.py --doctor` and `python3 tools/sync_captions.py --doctor` to confirm everything is ready."*
+
+---
+
+### Option B — 🛠️ Manual Setup
+
+```bash
+git clone https://github.com/nobitaaa565/2d-stickman-shorts-skill.git
+cd 2d-stickman-shorts-skill
+
+cp .env.example .env   # Paste your GEMINI_API_KEY (and optional GEMINI_API_KEY_1..3)
+
+python3 tools/gen_voice_gemini.py --doctor
+python3 tools/sync_captions.py --doctor
+python3 tools/render_svg_local.py --help
 ```
 
-## Setup on a New PC (2 Quick Steps)
+---
 
-Clone this repository, then:
+## 🚀 3. How Production Works
 
-1. **Install system binaries** (`node`, `rsvg-convert`, `ffmpeg`):
-   - **macOS:** `brew install node librsvg ffmpeg`
-   - **Ubuntu/Debian:** `sudo apt install nodejs librsvg2-bin ffmpeg`
-2. **Add your Gemini API key:**
-   - Copy `.env.example` to `.env` inside `stickman-skills/` and add `GEMINI_API_KEY=...` (supports `GEMINI_API_KEY_1`, `GEMINI_API_KEY_2`, etc. for automatic failover).
-   - Verify everything with:
-     ```bash
-     python3 tools/gen_voice_gemini.py --doctor
-     python3 tools/sync_captions.py --doctor
-     python3 tools/render_svg_local.py --help
-     ```
+1. **📝 Script & Storyboard:** Pick a Single-Man Parable or Two-Man Comparison engine (`helpers/motivational-shorts-scriptwriter/SKILL.md`) and break it into 4–6 distinct visual scenes with exact quantity sync.
+2. **🎙️ Generate English Voice & Mix Audio:** Synthesize natural paragraphs with `tools/gen_voice_gemini.py` (default `--voice Puck`, `-14 LUFS`), detect exact 10ms word timings via `tools/sync_captions.py`, and mix piano + studio SFX (`sfx/clips/`) using `templates/mix_audio.py`.
+3. **👀 HTML Preview & Visual QC First:** Open `index.html` in Chrome (with Play, Mute, Scrubber, and **Safe zones** toggle) and inspect sample frames via:
 
-## Core Standards Included
+   ```bash
+   python3 tools/render_svg_local.py path/to/index.html --samples '[1.0, 5.0, 12.0, 20.0]'
+   ```
 
-- **Multi-Scene Visuals & Exact Quantity Sync:** Every narrative beat uses a distinct, relatable visual setting (4–6 scenes per Short) with exact visual counts/numbers synced to the voiceover (e.g., 1 nail on *"a nail"*, 37 nails on *"thirty-seven nails"*).
-- **Voice & SFX:** Default English narrator `--voice Puck` (`gemini-3.8-flash-tts` / `gemini-3.8-flash-lite-tts`, `-14 LUFS`), paired with 34 bundled studio SFX & piano clips (`sfx/clips/` + `sfx/catalog.json`) and `templates/mix_audio.py`.
-- **English Live Subtitles:** Clean sans-serif `50px` warm-white (`#FAF7F2`) words sliding up word-by-word (`0.24s easeOutCubic`, synced via `tools/sync_captions.py`), with the borderless yellow highlight pill (`#FFE047 → #FFD026`, `#111111` text) applied **only to major emphasis words**.
-- **HTML Preview First + Double-Click Export:** Always preview in Chrome (`index.html`), visually QC sample frames via `tools/render_svg_local.py --samples`, and double-click `render.command` to export the 1080×1920 MP4.
+4. **🎞️ Export Final `1080×1920` MP4:** Double-click `render.command` inside the project folder (or run `tools/render_svg_local.py` directly) when you are happy with the preview.
+
+---
+
+## 📁 4. Folder Structure
+
+```text
+2d-stickman-shorts-skill/
+├── README.md
+├── .env.example                                   # Copy to .env and add your GEMINI_API_KEY(s)
+├── .gitignore                                     # Keeps .env, raw WAVs, temp PNGs & MP4s out of Git
+├── kinetic-parable-shorts/                        # Primary 2D/2.5D stickman playbook
+│   ├── SKILL.md                                   # Puppets, camera zoom, physics & safe zones
+│   ├── docs/
+│   │   ├── visual-and-storyboard-workflow.md      # Multi-scene storyboarding & exact quantity sync
+│   │   └── subtitle-rules-en.md                   # English word-by-word slide-up + yellow keyword pill
+│   ├── references/
+│   │   └── camera-zoom-and-physics.md             # Puppet rig, zoom evaluator, impact shake helpers
+│   └── templates/
+│       ├── mix_audio.py                           # Portable -14 LUFS VO + piano + SFX mixer
+│       └── render.command                         # Double-clickable MP4 exporter
+├── helpers/                                       # Supporting skills
+│   ├── motivational-shorts-scriptwriter/SKILL.md  # Parable & comparison scripting + 3s hooks
+│   ├── realistic-gemini-voice/SKILL.md            # Gemini 3.8 Flash TTS narration guide
+│   ├── video-editing-choreography/SKILL.md        # 7 studio pillars + 9:16 safe-zone rules
+│   └── watch/SKILL.md                             # Reference video analyzer
+├── tools/                                         # Zero-pip Python 3 production CLI tools
+│   ├── gen_voice_gemini.py                        # Gemini 3.8 Flash TTS + -14 LUFS mastering
+│   ├── gemini_keys.py                             # Multi-key automatic failover loader
+│   ├── sync_captions.py                           # 10ms acoustic English subtitle syncer
+│   └── render_svg_local.py                        # Offline 1080×1920 SVG -> MP4 & --samples QC
+└── sfx/
+    ├── catalog.json                               # Mood & usage index for all 34 clips
+    └── clips/                                     # 34 studio SFX & piano chord MP3s
+```
+
+---
+
+## 📄 Credits & Stack
+
+- **Voice Engine:** Powered by **Google Gemini 3.8 Flash TTS** (`gemini-3.8-flash-tts`) via [Google AI Studio](https://aistudio.google.com/). Users supply their own API key(s) under Google's Gemini API Terms of Service.
+- **Rendering & Audio Stack:** Built on **Node.js**, **librsvg (`rsvg-convert`)**, **FFmpeg**, and zero-dependency **Python 3**.

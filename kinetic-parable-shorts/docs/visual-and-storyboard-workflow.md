@@ -26,14 +26,19 @@ Before writing HTML/SVG/JS, map the story into **4–6 distinct visual beats/set
 - **Show Clear Diegetic Numbers:** Display crisp, bold, sans-serif counters (`1 NAIL`, `37`, `37 → 12 → 3`, `0 NAILS`, `-1`, `37 HOLES`) inside the scene or chapter stamp whenever the story involves quantities, days, or countdowns.
 - **Lock to Measured Audio:** Measure exact speech-island timestamps with `tools/sync_captions.py` before placing scene transitions, SFX hits, and subtitle onsets.
 
-## 3. Universal 9:16 Safe Zone & Zero-Collision Framing
+## 3. Universal 9:16 Safe Zone & Zero-Collision Framing (Measured Against Real YouTube Shorts UI)
 
 - **Canvas:** `1080 × 1920` @ `30fps`.
-- **Safe Zone:** Horizontal `x = 180..900` (dead-center `x = 540`), vertical `y = 260..1460`.
-  - Top Title / Chapter Stamp: `x = 540, y = 318–330` (boxless outlined sans-serif, never yellow).
-  - Hero Visual Stage: `y = 440..1320`.
-  - Live Word-by-Word Subtitles: `x = 540, y = 1418–1488` (see `docs/subtitle-rules-en.md`).
-- **Zero-Collision Rule:** Never let world-space callouts overlap screen-space chapter stamps or subtitles at any camera zoom level (`0.42x–1.80x`).
+- **Blocked YouTube Shorts UI Overlays (NEVER place text, logos, or key action here):**
+  - **Top-Right (`x = 840..1080, y = 0..160`):** Search & menu (`...`) buttons.
+  - **Right Action Column (`x = 900..1080, y = 1020..1920`):** Like, Comment, Bookmark, Share, Remix, Audio thumbnail.
+  - **Bottom Channel & Title Bar (`x = 0..860, y = 1580..1920`):** Channel avatar, `@handle`, `Subscribe` button, and video title.
+- **Verified Clear Safe Zones:**
+  - **Bottom-Left Channel Logo (`x = 36..180, y = 1468..1587`):** Sits directly above the YouTube Shorts channel head (`@handle` avatar starting at `y ≈ 1605`) while staying strictly left of the `700px` centered subtitle band (`x = 190..890`). Copy `stickman-skills/assets/the-better-you-logo.png` into each project folder as `brand-logo.png` and place `<image id="brandLogo" href="brand-logo.png" x="36" y="1468" width="144" height="119" opacity="0.50" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>`.
+  - **Top Title / Chapter Stamp:** `x = 540, y = 318–330` (boxless outlined sans-serif, never yellow).
+  - **Hero Visual Stage:** `x = 60..880, y = 360..1340`.
+  - **Live Word-by-Word Subtitles:** `x = 540, y = 1418–1488`, max line width `<= 700px` (`x = 190..890`) so lines stay strictly above the bottom `@handle/Subscribe` bar (`y = 1580`) and strictly left of the right `Share/Bookmark` column (`x = 900`).
+- **Zero-Collision Rule:** Never let world-space callouts or subtitle lines cross into the right action column (`x >= 900`) or bottom channel bar (`y >= 1580`).
 
 ## 4. Mandatory Visual QC Pass
 
