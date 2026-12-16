@@ -8,12 +8,14 @@ Built for **Antigravity** and compatible AI coding agents — works out of the b
 
 ## ✨ What's Inside
 
+- ⚙️ **Universal Zero-Barrier Engine (`engine/`):**
+  - `engine/stickman-engine.js` — shared `window.StickmanEngine` locking only fragile universal primitives (faceless 2.5D puppets with open prop hooks, reaction icons, fixed-slot `Helvetica Neue` subtitles, anti-blank talking clouds, Theme 3 editorial top titles, camera/transitions, preview controls) so **Antigravity, Gemini App, and any AI agent** produce zero-glitch output with 100% creative freedom for custom scenes & Logic Screens
 - 🎭 **2D/2.5D Stickman Playbook (`kinetic-parable-shorts/`):**
   - `SKILL.md` — thick-outlined 2.5D multi-segment capsule puppets, biomechanical physics, **Symbolic Dark-Void Metaphor Cutaway ("Logic Screen")**, **Theme 3 Editorial Rule Top Titles**, anti-blank talking clouds + speaker zoom, dynamic beat-driven camera zoom (`0.60x–1.84x`), and universal 9:16 safe zones
   - `docs/visual-and-storyboard-workflow.md` — multi-scene storyboarding (4–6 scenes per Short), exact quantity/number visual sync, zero-UI-slop & visual QC rules
   - `docs/subtitle-rules-en.md` — calibrated `Helvetica Neue` Bold **fixed-slot pre-centered** word-by-word slide-up subtitles (zero horizontal re-centering/gaps) + borderless yellow highlight pill (`#FFE047 → #FFD026`) + Theme 3 Editorial Top Header (`Avenir Next Condensed` + kicker + animated accent rule)
   - `references/camera-zoom-and-physics.md` — reusable puppet rig, zoom evaluator, impact shake & dust helpers
-  - `templates/mix_audio.py` & `templates/render.command` — portable `-14 LUFS` audio mixer & double-clickable MP4 exporter
+  - `templates/starter.html`, `templates/mix_audio.py`, & `templates/render.command` — open 9:16 studio scaffold, portable `-14 LUFS` audio mixer & double-clickable MP4 exporter
 - 🧠 **Supporting Helper Skills (`helpers/`):**
   - `motivational-shorts-scriptwriter` — Single-Man Parables & Two-Man Comparison Shorts, 3-second hooks, pacing, and emotional reframe endings
   - `realistic-gemini-voice` — Gemini 3.8 Flash TTS narration (default English voice: `Puck`, `-14 LUFS`)
@@ -102,6 +104,8 @@ python3 tools/render_svg_local.py --help
 ├── README.md
 ├── .env.example                                   # Copy to .env and add your GEMINI_API_KEY(s)
 ├── .gitignore                                     # Keeps .env, raw WAVs, temp PNGs & MP4s out of Git
+├── engine/                                        # Universal zero-barrier JS engine
+│   └── stickman-engine.js                         # Shared puppets, subtitles, clouds, titles & preview
 ├── kinetic-parable-shorts/                        # Primary 2D/2.5D stickman playbook
 │   ├── SKILL.md                                   # Puppets, camera zoom, physics & safe zones
 │   ├── docs/
@@ -110,6 +114,7 @@ python3 tools/render_svg_local.py --help
 │   ├── references/
 │   │   └── camera-zoom-and-physics.md             # Puppet rig, zoom evaluator, impact shake helpers
 │   └── templates/
+│       ├── starter.html                           # Open 9:16 scaffold with locked HUD & #scenesRoot
 │       ├── mix_audio.py                           # Portable -14 LUFS VO + piano + SFX mixer
 │       └── render.command                         # Double-clickable MP4 exporter
 ├── helpers/                                       # Supporting skills

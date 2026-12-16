@@ -6,6 +6,18 @@ description: Production playbook for stickman videos and viral 9:16 animated par
 
 Use this skill **strictly for stickman videos, 2.5D survival/cutaway parables, and visual contrast Shorts** (25–48 seconds, 9:16 vertical). Do NOT apply these stickman visual/typography choices to ChintaBox Bengali math/ICT mascot reels or other video types.
 
+## Universal Shared Engine (`engine/stickman-engine.js` + `templates/starter.html`) — Zero Drift, Zero Creative Barriers
+
+To guarantee 100% consistent rendering across **Antigravity, Gemini App, and every AI coding agent** without ever limiting creativity:
+- **Start every new Short from `kinetic-parable-shorts/templates/starter.html`** and copy `engine/stickman-engine.js` + `assets/the-better-you-logo.png` (`brand-logo.png`) into the project folder.
+- **Use `window.StickmanEngine` for all fragile universal primitives** instead of rewriting them from scratch:
+  - `drawPuppet(container, pose)` — faceless 2.5D multi-segment capsule puppet with depth shading, grounded shadow, optional `goldMode`/`dimMode`/`rimColor`/`apron`/`tie`, PLUS open callbacks (`onTorso`, `onHead`, `onFrontLeg`, `onHeldProp`) for any story-specific outfit or prop.
+  - `drawReactionIcon(parent, kind, x, y, op, scale)` — minimalist faceless icons (`'!'`, `'?'`, `'sweat'`, `'teardrop'`, `'anger'`, `'heart'`, `'sparkle'`, `'breath'`).
+  - `buildSubChunks(specs)` + `renderSubtitles(layer, chunks, t, suppress)` — fixed-slot pre-centered `Helvetica Neue` Bold subtitles with calibrated spacing (`SPACE = 16px`) and borderless yellow highlight pills.
+  - `renderTalkingCloud(layer, clouds, t)` — anti-blank speech bubbles (`stern`, `warm`, `urgent`, `angry`, `gold`); returns `true` while active so you pass `hasCloud || hasClosing` as `suppress` to `renderSubtitles`.
+  - `renderTopTitle(t, chapters)`, `renderClosingPunchline(t, startT, line1, line2)`, `renderTransitionVeil(t, cutTimes)`, `evalCam(keys, t)`, `applyCam(worldEl, fx, fy, s, sx, sy)`, `initPreview(totalDuration, onFrame)`.
+- **100% Open Creative Stage (`#scenesRoot`):** The engine NEVER restricts your scenes, camera choreography, custom props, animals, vehicles, weather, lighting, or **Symbolic Dark-Void Metaphor Cutaways ("Logic Screens")** — write 100% of your unique story art inside `reel.js` targeting `#scenesRoot`.
+
 ## Core Visual Design System (Distilled from `@SimplyAnimatedVisuals` & `stickman-video-director`)
 
 Choose one of these two proven high-craft stickman aesthetics depending on the setting:

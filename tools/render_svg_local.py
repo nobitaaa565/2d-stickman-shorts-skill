@@ -224,6 +224,7 @@ function parseSvg(xml) {
 const { svgNode, byId } = parseSvg(svgRaw);
 const dummyNode = new Node('div');
 global.window = { location: { search: '?rec=1' }, TOTAL_DURATION: 35.0, SFX_PLAN: [] };
+global.location = global.window.location;
 global.document = {
   body: new Node('body'),
   getElementById(id) { return byId.get(id) || dummyNode; },
@@ -233,13 +234,17 @@ global.document = {
 global.URLSearchParams = URLSearchParams;
 global.requestAnimationFrame = () => {};
 
-const scriptMatch = html.match(/<script\b[^>]*src=["']([^"']+)["'][^>]*>/i);
-if (!scriptMatch) {
+const scriptMatches = [...html.matchAll(/<script\b[^>]*src=["']([^"']+)["'][^>]*>/gi)];
+if (scriptMatches.length === 0) {
   console.error('ERROR: No external <script src="..."> found in', htmlPath);
   process.exit(1);
 }
-const jsPath = path.resolve(reelDir, scriptMatch[1]);
-eval(fs.readFileSync(jsPath, 'utf8'));
+for (const m of scriptMatches) {
+  const src = m[1];
+  if (src.startsWith('http://') || src.startsWith('https://')) continue;
+  const jsPath = path.resolve(reelDir, src);
+  eval(fs.readFileSync(jsPath, 'utf8'));
+}
 
 const totalDuration = Number(global.window.TOTAL_DURATION || 35.0);
 const sfxPlan = global.window.SFX_PLAN || [];
