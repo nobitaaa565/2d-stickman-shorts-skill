@@ -18,7 +18,17 @@ Before writing HTML/SVG/JS, map the story into **4–6 distinct visual beats/set
 | **Progression** | Time passing / struggle | Visual time-lapse (flipping calendar, seasons, progress) | Bold live numbers (`37 → 12 → 3 → 0`) | Cut or whip-pan |
 | **Turning Point** | Real-world test / change | Callback to relatable scene with opposite reaction | Calm visual cue + `0` | `1.04x → 1.38x` |
 | **Climax / Proof** | Visible consequence | Macro close-up on physical evidence (holes, roots, scars) | Exact count (`37 HOLES`) | `1.12x → 1.76x` macro |
-| **Metaphor & Finale** | Emotional reframe | Dark spotlight metaphor → wide twilight pull-out | Final punchline visual | `1.20x → 0.55x` pull-out |
+| **Metaphor & Finale** | Emotional reframe | Dark spotlight metaphor → wide twilight/sunset pull-out | Final punchline visual | `1.20x → 0.62x` pull-out |
+
+## 1.5 Think Deeply Before Coding — The 5-Question Visual Director Protocol
+
+Never jump straight into coding flat rooms or generic standing puppets. Before writing SVG/JS, answer these 5 director questions for your storyboard:
+
+1. **Lighting & Spatial Contrast:** How can warm vs. cold light cones, shadows, or sky shifts (twilight → sunrise → sunset) tell the emotional conflict *before* a single subtitle is read?
+2. **2–3 Signature Illustrated Props:** Which physical objects carry the story's weight? Give them real 2.5D craft (wood grain & knots, vintage brass register, riveted steel & leather leg brace with metallic glint, cracked wood splinters) — never flat bare boxes or SaaS dashboard cards.
+3. **Biomechanical Body Language:** What human postures sell each beat? (kneeling on one knee, head bowing in realization, arm on shoulder, calm blue exhale mist, puppy hop & cheek lick with heart spark).
+4. **The Separate "Logic Screen" (Symbolic Dark-Void Metaphor Cutaway):** What hidden psychological logic sits behind the story? Dedicate `4–6s` on a stark dark-void spotlight canvas (`#06080f`) with 1–2 bold luminous vector symbols (e.g., knife + glowing X-scar; matching golden empathy rings from boy's brace & puppy's missing leg interlocking into one heart while `BROKEN` shatters into `PRICELESS`).
+5. **Scene Transitions & Camera Breathing:** Place smooth `0.26–0.34s` dip-to-dark veils between physical locations and ensure every scene breathes dynamically across `0.60x–1.84x` (wide establishing → `1.34x` speaker zoom on talking clouds → `1.75x–1.84x` macro twist reveal → `0.62x` sweeping finale pull-out).
 
 ## 2. Exact Visual-Quantity & Voiceover Sync Rules
 
