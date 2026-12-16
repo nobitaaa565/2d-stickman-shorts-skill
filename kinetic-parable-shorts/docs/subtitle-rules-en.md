@@ -8,8 +8,9 @@ description: Apply the finalized Live Word-by-Word Yellow-Box Subtitle style (En
 Adapted from the Reel Production Studio live subtitle system into clean **English sans-serif** for 2D/2.5D stickman parables and motivational Shorts.
 
 - **Color Separation Rule:** Bright yellow (`#FFE047 → #FFD026`) belongs **exclusively** to the bottom live subtitle keyword highlight. **Never** put a yellow pill or box in the top title or chapter stamp.
-- **Font Family (Verified Installed on macOS & `rsvg-convert`/Pango):**
-  - **Subtitles:** `'Helvetica Neue', Helvetica, Arial, sans-serif` (`48px`, `font-weight: 700` normal / `800` keyword pill) with calibrated per-character width metrics (`ilIj!.,':;` = `0.30`, `tfr` = `0.40`, lowercase = `0.575`, uppercase = `0.68`, `mwMW—` = `0.86`, `SPACE = 16px`) so word spacing is crisp and natural with zero abnormal gaps.
+- **Font Family (Verified Installed on macOS & Cross-Platform Bundled Font):**
+  - **Subtitles (Default):** `'Helvetica Neue', Helvetica, Arial, sans-serif` (`48px`, `font-weight: 700` normal / `800` keyword pill) with calibrated per-character width metrics (`ilIj!.,':;` = `0.30`, `tfr` = `0.40`, lowercase = `0.575`, uppercase = `0.68`, `mwMW—` = `0.86`, `SPACE = 16px`) so word spacing is crisp and natural with zero abnormal gaps.
+  - **Bundled Cross-Platform Display Font (`assets/fonts/Inter-Black.otf`, SIL OFL):** Included in the repo for consistent heavy display rendering across macOS, Linux, and Windows if desired.
   - **Top Section Title (Theme 3 — Editorial Rule · Boxless):** Never use a plain static all-caps line! Pair a tracked eyebrow kicker (`23px`, `#5EEAD4` teal or `#FDE68A` amber, `y = 276`), a bold title-case display headline (`'Avenir Next Condensed', 'Helvetica Neue'`, `60px`, `font-weight: 800`, `#FFFFFF`, `y = 336`), and an animated centered accent underline rule (`width: 136px`, `height: 6px`, `rx: 3`, `#2DD4BF` / `#F59E0B`, `y = 362`, expanding `scaleX(0 → 1)` on each scene entry).
 
 ---

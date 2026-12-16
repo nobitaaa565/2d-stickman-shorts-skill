@@ -22,7 +22,10 @@ Built for **Antigravity** and compatible AI coding agents — works out of the b
 - 🎙️ **Zero-Pip Production Tools (`tools/`):**
   - `gen_voice_gemini.py` + `gemini_keys.py` — Gemini 3.8 Flash TTS generator with automatic multi-key quota rotation & `-14 LUFS` mastering
   - `sync_captions.py` — 10ms acoustic speech-island detector & English word-timing aligner
-  - `render_svg_local.py` — standalone `1080×1920 @ 30fps` SVG → MP4 & `--samples` visual QC renderer (Node + `rsvg-convert` + `ffmpeg`)
+  - `render_svg_local.py` — standalone `1080×1920 @ 30fps` SVG → MP4, `--fast` (15fps draft), `--samples` visual QC, and automatic `volumedetect` audio verification
+- 🎨 **Bundled Assets (`assets/`):**
+  - `assets/the-better-you-logo.png` — official channel watermark
+  - `assets/fonts/Inter-Black.otf` *(SIL OFL)* — bundled cross-platform heavy display font
 - 🔊 **34 Bundled Studio SFX & Piano Clips (`sfx/`):**
   - `sfx/clips/*.mp3` + `sfx/catalog.json` — knocks, impacts, whooshes, chimes, wind, typing, and emotional piano chords ready for instant mixing
 

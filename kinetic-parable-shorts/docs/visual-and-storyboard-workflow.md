@@ -7,9 +7,9 @@ description: Multi-scene visual storytelling, Gate-1 storyboarding, exact quanti
 
 Never park an entire 35–48 second parable on one static backdrop. Every narrative beat must match the exact spoken story with a clear, relatable visual scenario.
 
-## 1. Gate-1 Beat-by-Beat Multi-Scene Storyboard (Mandatory Before Coding)
+## 1. Gate-1 Beat-by-Beat Multi-Scene Storyboard (Quick Pre-Production Approval Gate)
 
-Before writing HTML/SVG/JS, map the story into **4–6 distinct visual beats/settings** (indoor room, outdoor yard, calendar/time-lapse, symbolic spotlight, close-up macro, wide finale) where every spoken line drives a visible physical action:
+Before writing HTML/SVG/JS, present a compact **5-row beat table** (`Scene | Spoken Beat | Hero Props / Reaction Icon / Logic Screen | Camera Zoom`) to align on the visual direction in 10 seconds before full production. Map the story into **4–6 distinct visual beats/settings** (indoor room, outdoor yard, symbolic dark-void logic screen, close-up macro, wide finale) where every spoken line drives a visible physical action:
 
 | Beat | Spoken Idea | Visual Setting & Relatable Example | Exact Props / Numbers | Camera Zoom |
 | :--- | :--- | :--- | :--- | :--- |

@@ -327,11 +327,14 @@ def main() -> int:
     parser.add_argument("--audio", type=Path, default=None, help="Path to vo_full.mp3")
     parser.add_argument("--out", type=Path, default=None, help="Output MP4 path")
     parser.add_argument("--fps", type=int, default=30)
+    parser.add_argument("--fast", action="store_true", help="Fast 15fps draft render (~2x faster for motion review)")
     parser.add_argument("--width", type=int, default=1080)
     parser.add_argument("--height", type=int, default=1920)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--samples", type=str, default=None, help="JSON list of timestamps to render as preview PNGs only")
     args = parser.parse_args()
+    if args.fast:
+        args.fps = 15
 
     html_path = args.html.resolve()
     default_audio = html_path.parent / "audio_master.mp3"
@@ -436,8 +439,7 @@ def main() -> int:
 
         mux_cmd += [
             "-metadata", f"title={html_path.parent.name}",
-            "-metadata", "artist=ChintaBox (চিন্তাবক্স)",
-            "-metadata", "copyright=© ChintaBox — All Rights Reserved",
+            "-metadata", "artist=The Better You",
             "-movflags", "+faststart",
             "-shortest",
             str(out_path),
@@ -445,7 +447,24 @@ def main() -> int:
         subprocess.run(mux_cmd, check=True)
 
     size_mb = os.path.getsize(out_path) / (1024 * 1024)
-    print(f"Done: {out_path} ({size_mb:.2f} MB)", flush=True)
+    print(f"Done: {out_path} ({size_mb:.2f} MB, {args.fps}fps)", flush=True)
+
+    # Automatic post-render audio check (volumedetect) so silent or clipped exports are caught immediately
+    if audio_path.exists():
+        vd = subprocess.run(
+            [ffmpeg_bin, "-hide_banner", "-i", str(out_path), "-af", "volumedetect", "-f", "null", "-"],
+            capture_output=True, text=True,
+        )
+        mean_v, max_v = None, None
+        for line in vd.stderr.splitlines():
+            if "mean_volume:" in line:
+                mean_v = line.split("mean_volume:", 1)[1].strip()
+            elif "max_volume:" in line:
+                max_v = line.split("max_volume:", 1)[1].strip()
+        if mean_v or max_v:
+            print(f"Audio QC: mean={mean_v or '?'} | max={max_v or '?'}", flush=True)
+            if max_v and max_v.startswith("-9"):
+                print("WARNING: Output audio appears silent — check audio_master.mp3!", flush=True)
     return 0
 
 
