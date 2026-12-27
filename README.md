@@ -134,7 +134,13 @@ python3 tools/render_svg_local.py --help
 
 ---
 
-## 📄 Credits & Stack
+## 📄 Credits, Author & License
 
+- **Author:** **Tanvir Fuad Sunny** ([@nobitaaa565](https://github.com/nobitaaa565)) — Creator of **The Better You**.
+- **License:** Original engine, skills, templates, rulebooks, and Python tools are released under the **MIT License** — see [LICENSE](LICENSE) (`Copyright (c) 2026 Tanvir Fuad Sunny (@nobitaaa565)`).
+- **Third-Party & Brand Asset Notes:**
+  - `assets/fonts/Inter-Black.otf` is licensed under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
+  - `assets/the-better-you-logo.png` is a channel brand asset for **The Better You** (All Rights Reserved).
+  - `helpers/watch/SKILL.md` integrates with the third-party `claude-video` toolkit; visual direction draws inspiration from `@SimplyAnimatedVisuals` and `doorlessai/stickman-video-director`.
 - **Voice Engine:** Powered by **Google Gemini 3.8 Flash TTS** (`gemini-3.8-flash-tts`) via [Google AI Studio](https://aistudio.google.com/). Users supply their own API key(s) under Google's Gemini API Terms of Service.
 - **Rendering & Audio Stack:** Built on **Node.js**, **librsvg (`rsvg-convert`)**, **FFmpeg**, and zero-dependency **Python 3**.

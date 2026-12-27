@@ -1,6 +1,9 @@
 ---
 name: realistic-gemini-voice
 description: Generate ultra-realistic, single-take English narration for 2D Stickman Shorts using tools/gen_voice_gemini.py (Gemini 3.8 Flash TTS, default Puck, --speed 1.03, --fx clean, and -14 LUFS mastering).
+author: Tanvir Fuad Sunny (@nobitaaa565)
+homepage: https://github.com/nobitaaa565
+license: MIT
 ---
 # Realistic English Stickman Voice Synthesis Skill (Gemini 3.8 Flash TTS)
 

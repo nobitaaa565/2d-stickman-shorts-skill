@@ -1,6 +1,9 @@
 ---
 name: motivational-shorts-scriptwriter
 description: Upgraded short-form scriptwriting and scene-breaking engine for 2D/2.5D motivational stickman Shorts (both Single-Man Parables and Two-Person Comparison Shorts). Covers rewriting raw fables into 3-second paradox hooks, simple everyday English, 2-3 talking-cloud dialogue beats, single-take VO formatting, deep visual-metaphor thinking, and scene-by-scene storyboarding.
+author: Tanvir Fuad Sunny (@nobitaaa565)
+homepage: https://github.com/nobitaaa565
+license: MIT
 ---
 # Motivational Stickman Shorts Scriptwriter & Scene-Breaking Engine
 

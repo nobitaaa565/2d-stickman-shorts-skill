@@ -393,25 +393,15 @@ def main() -> int:
                 if done % 150 == 0 or done == total_frames:
                     print(f"  Rasterized {done}/{total_frames} frames", flush=True)
 
-        video_only = tmp_dir / "video_only.mp4"
-        subprocess.run(
-            [
-                ffmpeg_bin, "-y", "-loglevel", "error",
-                "-framerate", str(args.fps),
-                "-i", str(tmp_dir / "frame_%05d.png"),
-                "-c:v", "libx264",
-                "-preset", "fast",
-                "-crf", "17",
-                "-pix_fmt", "yuv420p",
-                str(video_only),
-            ],
-            check=True,
-        )
-
         sfx_wav = tmp_dir / "sfx.wav"
         has_sfx = build_real_sfx_wav(sfx_plan, total_duration, sfx_wav, sfx_dir, ffmpeg_bin)
 
-        mux_cmd = [ffmpeg_bin, "-y", "-loglevel", "error", "-i", str(video_only)]
+        # Single-pass video + audio encode (faster and avoids FFmpeg 9.x two-pass -c:v copy NAL corruption)
+        mux_cmd = [
+            ffmpeg_bin, "-y", "-loglevel", "error",
+            "-framerate", str(args.fps),
+            "-i", str(tmp_dir / "frame_%05d.png"),
+        ]
         if audio_path.exists() and has_sfx:
             mux_cmd += [
                 "-i", str(audio_path),
@@ -422,25 +412,21 @@ def main() -> int:
                 "[vo][sfx]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[aout]",
                 "-map", "0:v:0",
                 "-map", "[aout]",
-                "-c:v", "copy",
-                "-c:a", "aac",
-                "-ar", "48000",
-                "-ac", "2",
-                "-b:a", "192k",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k",
             ]
         elif audio_path.exists():
             mux_cmd += [
                 "-i", str(audio_path),
                 "-map", "0:v:0",
                 "-map", "1:a:0",
-                "-c:v", "copy",
-                "-c:a", "aac",
-                "-ar", "48000",
-                "-ac", "2",
-                "-b:a", "192k",
+                "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-ar", "48000", "-ac", "2", "-b:a", "192k",
             ]
         else:
-            mux_cmd += ["-c:v", "copy"]
+            mux_cmd += [
+                "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p",
+            ]
 
         mux_cmd += [
             "-metadata", f"title={html_path.parent.name}",

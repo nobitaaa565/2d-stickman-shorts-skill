@@ -1,8 +1,13 @@
 ---
 name: kinetic-parable-shorts
 description: Production playbook for stickman videos and viral 9:16 animated parable Shorts modeled on @SimplyAnimatedVisuals (thick-outlined 2.5D multi-segment capsule puppets, continuous underground-cutaway "iceberg" camera, biomechanical physics, diegetic SFX + rising score), Luminous Silhouette parallax runners, and doorlessai/stickman-video-director directing rules (no static holds > 2.5s, 5-stage high-completion script flow, frozen character contract, semantic animated captions). Use strictly for stickman videos, visual storytelling shorts, motivational/life-lesson parables, or contrast-driven viral animations.
+author: Tanvir Fuad Sunny (@nobitaaa565)
+homepage: https://github.com/nobitaaa565
+license: MIT
 ---
 # Kinetic Parable & Stickman Shorts Playbook
+
+> **Author:** [Tanvir Fuad Sunny (@nobitaaa565)](https://github.com/nobitaaa565) · **License:** MIT (`../LICENSE`)
 
 Use this skill **strictly for stickman videos, 2.5D survival/cutaway parables, and visual contrast Shorts** (25–48 seconds, 9:16 vertical). Do NOT apply these stickman visual/typography choices to ChintaBox Bengali math/ICT mascot reels or other video types.
 

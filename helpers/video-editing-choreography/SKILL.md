@@ -1,6 +1,9 @@
 ---
 name: video-editing-choreography
 description: Encodes the 7 core studio video editing pillars distilled from ChintaBox Antigravity exports and high-retention animated shorts, plus mandatory 9:16 social safe-zone discipline (YouTube Shorts, Instagram Reels, Facebook Reels). Use whenever designing scenes, camera motion, physical worlds, kinetic math or diagram manipulation, character blocking, transitions, orientation HUDs, or visual hierarchy in 9:16 HTML/SVG reels.
+author: Tanvir Fuad Sunny (@nobitaaa565)
+homepage: https://github.com/nobitaaa565
+license: MIT
 ---
 # Video Editing Choreography (7 Studio Pillars + Social Safe Zones)
 

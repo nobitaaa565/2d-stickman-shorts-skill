@@ -66,22 +66,38 @@
     );
   }
 
-  // ─── 1. Universal Faceless 2.5D Multi-Segment Capsule Puppet ─────────────────
-  // STRICT FACELESS CONTRACT: Zero eyes, zero mouths. Bright high-contrast white
-  // front limbs (#ffffff) + cool depth-shaded back limbs (#b8c0cc) + thick dark
-  // charcoal outline (#12151c). Supports optional accessories AND open-ended hooks
-  // (onTorso, onHead, onFrontLeg, onArms) so custom props never hit a barrier!
+  // ─── 1. Universal Seamless 2.5D Vector Puppet (Zero Exposed Joint Seams) ─────
+  // STRICT FACELESS CONTRACT: Zero eyes, zero mouths. Uses two-pass outline-then-fill
+  // continuous limb & torso geometry so knees, elbows, hips, ankles, and shoulders
+  // merge seamlessly like studio 2D animation (no mannequin rings or segmented cuts).
   function drawCapsule(parent, x1, y1, x2, y2, thickness, fill, outline = '#12151c') {
-    const outer = thickness + 10;
+    const outer = thickness + Math.max(4, thickness * 0.45);
     el('line', { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: outline, 'stroke-width': outer.toFixed(1), 'stroke-linecap': 'round' }, parent);
     el('line', { x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1), stroke: fill, 'stroke-width': thickness.toFixed(1), 'stroke-linecap': 'round' }, parent);
   }
 
+  function footPathD(ax, ay, dir, s) {
+    const fx = ax + dir * 20 * s;
+    const fy = ay + 5.5 * s;
+    return `M ${(ax - dir * 5.5 * s).toFixed(1)},${(ay - 3.5 * s).toFixed(1)} L ${(ax + dir * 7 * s).toFixed(1)},${(ay - 3.5 * s).toFixed(1)} Q ${(fx + dir * 2 * s).toFixed(1)},${(ay + 1 * s).toFixed(1)} ${fx.toFixed(1)},${fy.toFixed(1)} L ${(ax - dir * 6.5 * s).toFixed(1)},${fy.toFixed(1)} Z`;
+  }
+
   function drawFoot(parent, ax, ay, dir, s, fill, outline = '#12151c') {
-    const fx = ax + dir * 21 * s;
-    const fy = ay + 6 * s;
-    const d = `M ${(ax - dir * 6 * s).toFixed(1)},${(ay - 4 * s).toFixed(1)} L ${(ax + dir * 8 * s).toFixed(1)},${(ay - 4 * s).toFixed(1)} L ${fx.toFixed(1)},${fy.toFixed(1)} L ${(ax - dir * 7 * s).toFixed(1)},${fy.toFixed(1)} Z`;
-    el('path', { d, fill, stroke: outline, 'stroke-width': (4.6 * s).toFixed(1), 'stroke-linejoin': 'round' }, parent);
+    el('path', { d: footPathD(ax, ay, dir, s), fill, stroke: outline, 'stroke-width': (4.6 * s).toFixed(1), 'stroke-linejoin': 'round' }, parent);
+  }
+
+  function drawContinuousLimb(parent, p0, p1, p2, w, outW, fill, outline, footOpts = null) {
+    const d = `M ${p0.x.toFixed(1)},${p0.y.toFixed(1)} L ${p1.x.toFixed(1)},${p1.y.toFixed(1)} L ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+    // Pass 1: Continuous outer silhouette stroke (zero internal joint seams)
+    el('path', { d, fill: 'none', stroke: outline, 'stroke-width': (w + outW * 2).toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent);
+    if (footOpts) {
+      el('path', { d: footPathD(p2.x, p2.y, footOpts.dir, footOpts.s), fill: outline, stroke: outline, 'stroke-width': (outW * 2).toFixed(1), 'stroke-linejoin': 'round' }, parent);
+    }
+    // Pass 2: Seamless inner body fill
+    el('path', { d, fill: 'none', stroke: fill, 'stroke-width': w.toFixed(1), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, parent);
+    if (footOpts) {
+      el('path', { d: footPathD(p2.x, p2.y, footOpts.dir, footOpts.s), fill, stroke: 'none' }, parent);
+    }
   }
 
   function drawPuppet(container, pose) {
@@ -91,80 +107,77 @@
     const goldMode = !!pose.goldMode;
     const dimMode = !!pose.dimMode;
     const outline = pose.outline || (goldMode ? '#f59e0b' : '#12151c');
-    const backCol = pose.backFill || (goldMode ? '#fde68a' : (dimMode ? '#6f7784' : '#b8c0cc'));
-    const torsoCol = pose.torsoFill || (goldMode ? '#fef9c3' : (dimMode ? '#8a93a2' : '#eef2f7'));
+    const backCol = pose.backFill || (goldMode ? '#fde68a' : (dimMode ? '#6f7784' : '#c4ccd8'));
+    const torsoCol = pose.torsoFill || (goldMode ? '#fef9c3' : (dimMode ? '#8a93a2' : '#f4f7fb'));
     const frontCol = pose.frontFill || (goldMode ? '#ffffff' : (dimMode ? '#9aa3b2' : '#ffffff'));
+    const outW = Math.max(2.2, 4.4 * s);
 
     const { hip, shoulder, neck, head, lKnee, lAnkle, rKnee, rAnkle, lElbow, lHand, rElbow, rHand } = pose;
 
     if (!pose.noShadow) {
       el('ellipse', {
         cx: hip.x.toFixed(1), cy: (pose.groundY || 1232).toFixed(1),
-        rx: (48 * s).toFixed(1), ry: (11 * s).toFixed(1),
-        fill: '#04060b', opacity: '0.48'
+        rx: (46 * s).toFixed(1), ry: (10 * s).toFixed(1),
+        fill: '#04060b', opacity: '0.45'
       }, container);
     }
 
-    // Back leg & back arm
-    drawCapsule(container, hip.x, hip.y, lKnee.x, lKnee.y, 14 * s, backCol, outline);
-    drawCapsule(container, lKnee.x, lKnee.y, lAnkle.x, lAnkle.y, 12 * s, backCol, outline);
-    drawFoot(container, lAnkle.x, lAnkle.y, dir, s, backCol, outline);
+    // 1. Back leg & back arm (each is one continuous outlined limb: zero knee/elbow/ankle seams)
+    drawContinuousLimb(container, hip, lKnee, lAnkle, 13.5 * s, outW, backCol, outline, { dir, s });
+    drawContinuousLimb(container, shoulder, lElbow, lHand, 11.5 * s, outW, backCol, outline);
 
-    drawCapsule(container, shoulder.x, shoulder.y, lElbow.x, lElbow.y, 12 * s, backCol, outline);
-    drawCapsule(container, lElbow.x, lElbow.y, lHand.x, lHand.y, 10.5 * s, backCol, outline);
-
-    // Tapered Torso Capsule + Neck
-    drawCapsule(container, shoulder.x, shoulder.y, neck.x, neck.y, 11 * s, torsoCol, outline);
+    // 2. Torso + Neck (unified two-pass so neck flows cleanly into torso with crisp outer outline)
     const ta = Math.atan2(shoulder.y - hip.y, shoulder.x - hip.x);
     const nx = -Math.sin(ta), ny = Math.cos(ta);
-    const shW = 19 * s, hipW = 13.5 * s;
+    const shW = 18 * s, hipW = 13.5 * s;
     const torsoD = [
       `M ${(shoulder.x + nx * shW).toFixed(1)},${(shoulder.y + ny * shW).toFixed(1)}`,
       `L ${(hip.x + nx * hipW).toFixed(1)},${(hip.y + ny * hipW).toFixed(1)}`,
-      `Q ${hip.x.toFixed(1)},${(hip.y + 10 * s).toFixed(1)} ${(hip.x - nx * hipW).toFixed(1)},${(hip.y - ny * hipW).toFixed(1)}`,
+      `Q ${hip.x.toFixed(1)},${(hip.y + 11 * s).toFixed(1)} ${(hip.x - nx * hipW).toFixed(1)},${(hip.y - ny * hipW).toFixed(1)}`,
       `L ${(shoulder.x - nx * shW).toFixed(1)},${(shoulder.y - ny * shW).toFixed(1)}`,
-      `Q ${shoulder.x.toFixed(1)},${(shoulder.y - 12 * s).toFixed(1)} ${(shoulder.x + nx * shW).toFixed(1)},${(shoulder.y + ny * shW).toFixed(1)} Z`
+      `Q ${shoulder.x.toFixed(1)},${(shoulder.y - 13 * s).toFixed(1)} ${(shoulder.x + nx * shW).toFixed(1)},${(shoulder.y + ny * shW).toFixed(1)} Z`
     ].join(' ');
-    el('path', { d: torsoD, fill: torsoCol, stroke: outline, 'stroke-width': (5.2 * s).toFixed(1), 'stroke-linejoin': 'round' }, container);
+    const neckD = `M ${shoulder.x.toFixed(1)},${shoulder.y.toFixed(1)} L ${neck.x.toFixed(1)},${neck.y.toFixed(1)}`;
+
+    el('path', { d: neckD, fill: 'none', stroke: outline, 'stroke-width': (10.5 * s + outW * 2).toFixed(1), 'stroke-linecap': 'round' }, container);
+    el('path', { d: torsoD, fill: outline, stroke: outline, 'stroke-width': (outW * 2).toFixed(1), 'stroke-linejoin': 'round' }, container);
+    el('path', { d: neckD, fill: 'none', stroke: torsoCol, 'stroke-width': (10.5 * s).toFixed(1), 'stroke-linecap': 'round' }, container);
+    el('path', { d: torsoD, fill: torsoCol, stroke: 'none' }, container);
 
     // Optional built-in torso accents (apron, tie) OR open custom callback
     if (pose.apron) {
       const aD = `M ${(shoulder.x - nx * 12 * s).toFixed(1)},${(shoulder.y + 22 * s).toFixed(1)} L ${(shoulder.x + nx * 12 * s).toFixed(1)},${(shoulder.y + 22 * s).toFixed(1)} L ${(hip.x + nx * 15 * s).toFixed(1)},${(hip.y + 28 * s).toFixed(1)} L ${(hip.x - nx * 15 * s).toFixed(1)},${(hip.y + 28 * s).toFixed(1)} Z`;
-      el('path', { d: aD, fill: typeof pose.apron === 'string' ? pose.apron : '#3b6e5c', stroke: outline, 'stroke-width': (3.8 * s).toFixed(1), 'stroke-linejoin': 'round' }, container);
+      el('path', { d: aD, fill: typeof pose.apron === 'string' ? pose.apron : '#3b6e5c', stroke: outline, 'stroke-width': (3.4 * s).toFixed(1), 'stroke-linejoin': 'round' }, container);
     }
     if (pose.tie) {
       const tCol = typeof pose.tie === 'string' ? pose.tie : '#dc2626';
       el('path', {
         d: `M ${(shoulder.x + dir * 4 * s).toFixed(1)},${(shoulder.y + 8 * s).toFixed(1)} L ${(shoulder.x + dir * 11 * s).toFixed(1)},${(shoulder.y + 44 * s).toFixed(1)} L ${(shoulder.x + dir * 5 * s).toFixed(1)},${(shoulder.y + 56 * s).toFixed(1)} L ${(shoulder.x - dir * 1 * s).toFixed(1)},${(shoulder.y + 44 * s).toFixed(1)} Z`,
-        fill: tCol, stroke: outline, 'stroke-width': (2.8 * s).toFixed(1), 'stroke-linejoin': 'round'
+        fill: tCol, stroke: outline, 'stroke-width': (2.6 * s).toFixed(1), 'stroke-linejoin': 'round'
       }, container);
     }
     if (typeof pose.onTorso === 'function') pose.onTorso(container, pose);
 
-    // Faceless Head (ZERO eyes, ZERO mouths!)
+    // 3. Clean Faceless Head (ZERO eyes, ZERO mouths!)
     const headR = 25 * s;
-    el('circle', { cx: head.x.toFixed(1), cy: head.y.toFixed(1), r: headR.toFixed(1), fill: frontCol, stroke: outline, 'stroke-width': (5.2 * s).toFixed(1) }, container);
+    el('circle', { cx: head.x.toFixed(1), cy: head.y.toFixed(1), r: headR.toFixed(1), fill: frontCol, stroke: outline, 'stroke-width': (outW * 1.15).toFixed(1) }, container);
     if (pose.rimColor && !goldMode) {
       el('path', {
         d: `M ${(head.x + dir * 4 * s).toFixed(1)},${(head.y - headR + 4 * s).toFixed(1)} A ${headR - 3 * s},${headR - 3 * s} 0 0 ${dir > 0 ? 1 : 0} ${(head.x + dir * (headR - 5 * s)).toFixed(1)},${(head.y + 8 * s).toFixed(1)}`,
-        fill: 'none', stroke: pose.rimColor, 'stroke-width': (3.2 * s).toFixed(1), 'stroke-linecap': 'round', opacity: '0.78'
+        fill: 'none', stroke: pose.rimColor, 'stroke-width': (3.0 * s).toFixed(1), 'stroke-linecap': 'round', opacity: '0.78'
       }, container);
     }
     if (typeof pose.onHead === 'function') pose.onHead(container, head, headR, pose);
 
-    // Front leg
-    drawCapsule(container, hip.x, hip.y, rKnee.x, rKnee.y, 14.5 * s, frontCol, outline);
-    drawCapsule(container, rKnee.x, rKnee.y, rAnkle.x, rAnkle.y, 12.5 * s, frontCol, outline);
-    drawFoot(container, rAnkle.x, rAnkle.y, dir, s, frontCol, outline);
+    // 4. Front leg (full leg outline visible, ZERO knee or ankle joint seam!)
+    drawContinuousLimb(container, hip, rKnee, rAnkle, 14.0 * s, outW, frontCol, outline, { dir, s });
     if (typeof pose.onFrontLeg === 'function') pose.onFrontLeg(container, pose);
 
     // Custom held props behind front arm
     if (typeof pose.onHeldProp === 'function') pose.onHeldProp(container, pose);
 
-    // Front arm
-    drawCapsule(container, shoulder.x, shoulder.y, rElbow.x, rElbow.y, 12.5 * s, frontCol, outline);
-    drawCapsule(container, rElbow.x, rElbow.y, rHand.x, rHand.y, 11 * s, frontCol, outline);
-    el('circle', { cx: shoulder.x.toFixed(1), cy: shoulder.y.toFixed(1), r: (4.4 * s).toFixed(1), fill: frontCol, stroke: outline, 'stroke-width': (2.2 * s).toFixed(1) }, container);
+    // 5. Front arm (full shoulder-to-hand outline visible over torso, ZERO elbow/knuckle seam & NO shoulder circle!)
+    drawContinuousLimb(container, shoulder, rElbow, rHand, 12.0 * s, outW, frontCol, outline);
   }
 
   // ─── 2. Universal Minimalist Faceless Reaction Icons ─────────────────────────
